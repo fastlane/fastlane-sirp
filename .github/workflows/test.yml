@@ -9,6 +9,8 @@ on:
 jobs:
   test:
     runs-on: ${{ matrix.os }}
+    # A Ruby preview can fail without failing the run
+    continue-on-error: ${{ matrix.preview == true }}
     strategy:
       fail-fast: false
       matrix:
@@ -19,6 +21,12 @@ jobs:
             ruby-version: '3.3'
           - os: ubuntu-latest
             ruby-version: '3.4'
+          - os: ubuntu-latest
+            ruby-version: '4.1.0-preview2'
+            preview: true
+          - os: macos-latest
+            ruby-version: '4.1.0-preview2'
+            preview: true
     steps:
       - uses: actions/checkout@v7
 
