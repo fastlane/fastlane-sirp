@@ -21,7 +21,7 @@ Gem::Specification.new do |spec|
 
   # http://spdx.org/licenses/BSD-3-Clause.html
   spec.license       = 'BSD-3-Clause'
-  spec.files         = `git ls-files -z`.split("\x0").reject { |f| f.match(%r{^(test|spec|features|\.bundle|\.github)/}) }
+  spec.files         = `git ls-files -z`.split("\x0").grep(%r{\A(lib/|LICENSE\.txt\z|README\.md\z)})
   spec.bindir        = 'exe'
   spec.executables   = spec.files.grep(%r{^exe/}) { |f| File.basename(f) }
   spec.require_paths = ['lib']
